@@ -16,6 +16,8 @@ EXCUSE = (
 def write_entry(path: str = "/output/entry.txt") -> str:
     assert 1 <= len(EXCUSE) <= 160, "entry must be 1-160 characters"
     assert "\n" not in EXCUSE, "entry must be one line"
+    assert EXCUSE.endswith("."), "entry must be one complete sentence"
+    assert EXCUSE.count(".") == 1, "entry must be a single sentence"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(EXCUSE + "\n")
